@@ -1,46 +1,53 @@
-
 #include <stdio.h>
+#include <stdlib.h>
 
 int main(){
-    int pages[] = {1,3,0,3,5,6,3};
-    int n = sizeof(pages) / sizeof(pages[0]);
-    int frames[3] = {-1,-1,-1};
-    int capacity = 3;
-    int pointer = 0;
-    int pageFaults = 0;
+    int pages,frames;
+    int pageFaults, pageHits;
+    int front = 0;
+    scanf("%d",&pages);
+    int referenceStrings[pages];
+    for(int i=0; i<pages; i++){
+        printf("%d",&referenceStrings[i]);
+    }
+    scanf("%d",&frames);
+    for(int j=0; j<frames; j++){
+        memory[j] = -1;
+    }
 
-    for(int i = 0; i < n; i++){
+    for(int i=0; i<pages; i++){
+        int page = referenceStrings[i];
         int found = 0;
 
-        for(int j = 0; j < capacity; j++){
-            if(frames[j] == pages[i]){
+        for(int j=0; j<frames; j++){
+            if(memory[j] == page){
                 found = 1;
                 break;
             }
         }
 
-        if(!found){
-            frames[pointer] = pages[i];
-            pointer = (pointer + 1) % capacity;
+        if(found){
+            pageHits++;
+
+        }
+        else{
             pageFaults++;
+            memory[front] = page;
+            front = (front + 1) % frames;
         }
 
-        printf("%d\t", pages[i]);
-
-        for(int j = 0; j < capacity; j++){
-            if(frames[j] == -1){
-                printf("-\t");
+        for(int j=0; j<frames; j++){
+            if(memory[j] == -1){
+                printf(" ");
             }
             else{
-                printf("%d\t", frames[j]);
+                printf("%d ",memory[j]);
             }
         }
 
-        printf("%s\n", found ? "Hit" : "Fault");
+        printf("\n");
     }
 
-    printf("\nTotal Page Faults: %d\n", pageFaults);
-    printf("Total Page Hits: %d\n", n - pageFaults);
-
-    return 0;
+    printf("Total Page Faults: %d\n",pageFaults);
+    printf("Total Page Hits: %d\n",pageHits);
 }
